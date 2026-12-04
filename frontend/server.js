@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const sourceRoot = path.dirname(fileURLToPath(import.meta.url));
 const servingBuild = process.argv.includes('--dist');
 const root = servingBuild ? path.join(sourceRoot, 'dist') : sourceRoot;
-const port = Number(process.env.FRONTEND_PORT || 5501);
+const port = Number(process.env.FRONTEND_PORT || 5502);
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
@@ -67,7 +67,7 @@ const server = createServer(async (request, response) => {
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {
     console.error(
-      `Port ${port} sudah dipakai. Jalankan dengan FRONTEND_PORT=5502 untuk memakai port lain.`,
+      `Port ${port} sudah dipakai. Jalankan dengan FRONTEND_PORT=5503 untuk memakai port lain.`,
     );
   } else {
     console.error('Frontend gagal dijalankan:', error.message);

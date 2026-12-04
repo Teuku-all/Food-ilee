@@ -316,7 +316,7 @@ async function createCheckout(
         first_name: buyer?.name || 'Pembeli Food Ilee',
       },
       ...(transactionSplitSettings ? { transaction_split_settings: transactionSplitSettings } : {}),
-      callbacks: { finish: `${process.env.FRONTEND_URL || 'http://localhost:5501'}/#transaksi` },
+      callbacks: { finish: `${process.env.FRONTEND_URL || 'http://localhost:5502'}/#transaksi` },
     });
     const paidOrder = await prisma.order.update({
       where: { id },
@@ -395,7 +395,7 @@ async function createOrder(buyerId, wasteId, quantity) {
         email: buyer?.email || '',
         first_name: buyer?.name || 'Pembeli Food Ilee',
       },
-      callbacks: { finish: `${process.env.FRONTEND_URL || 'http://localhost:5501'}/#transaksi` },
+      callbacks: { finish: `${process.env.FRONTEND_URL || 'http://localhost:5502'}/#transaksi` },
     });
     const order = await prisma.order.create({
       data: {

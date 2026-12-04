@@ -152,7 +152,7 @@ dan pola interaksi tersedia di [docs/frontend-ui.md](docs/frontend-ui.md).
 
    ```bash
    npm run dev:backend    # http://localhost:5000
-   npm run dev:frontend   # http://localhost:5501
+   npm run dev:frontend   # http://localhost:5502
    ```
 
 Frontend berupa berkas statis sehingga tidak memerlukan `npm install`. Saat dibuka dari `localhost`, frontend otomatis memakai API di `http://localhost:5000/api`.
@@ -160,7 +160,7 @@ Frontend berupa berkas statis sehingga tidak memerlukan `npm install`. Saat dibu
 ### Verifikasi
 
 1. Buka `http://localhost:5000/`; backend menampilkan respons JSON berstatus sukses.
-2. Buka `http://localhost:5501/`; halaman landing tampil.
+2. Buka `http://localhost:5502/`; halaman landing tampil.
 3. Daftar akun (kata sandi minimal 8 karakter), login, buat toko, lalu tambahkan produk.
 
 ### Akun admin
@@ -179,7 +179,7 @@ Template lengkap ada di [`backend/.env.example`](backend/.env.example). Jangan p
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `DATABASE_URL`, `JWT_SECRET`                                                      | Wajib untuk backend                                                                                                                        |
 | `PORT`, `FRONTEND_URL`, `CORS_ORIGINS`                                            | Port dan origin yang diizinkan                                                                                                             |
-| `GOOGLE_CLIENT_ID`                                                                | Login Google. Isi juga `googleClientId` di `frontend/config.js` dan daftarkan `http://localhost:5501` sebagai Authorized JavaScript origin |
+| `GOOGLE_CLIENT_ID`                                                                | Login Google. Isi juga `googleClientId` di `frontend/config.js` dan daftarkan `http://localhost:5502` sebagai Authorized JavaScript origin |
 | `GROQ_API_KEY`                                                                    | Asisten AI dan rekomendasi limbah                                                                                                          |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`            | Unggah gambar                                                                                                                              |
 | `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_IS_PRODUCTION`            | Pembayaran online (pakai kunci Sandbox dengan `MIDTRANS_IS_PRODUCTION=false`)                                                              |
@@ -195,7 +195,7 @@ Fitur tanpa kredensial yang sesuai tidak aktif, tetapi bagian aplikasi lainnya t
 | ----------------------------------------- | ------------------------------------------------------------ |
 | `npm run dev:backend`                     | Backend dengan auto-reload (nodemon)                         |
 | `npm run start:backend`                   | Backend tanpa file watcher                                   |
-| `npm run dev:frontend`                    | Static server frontend (port 5501)                           |
+| `npm run dev:frontend`                    | Static server frontend (port 5502)                           |
 | `npm --prefix frontend run build`         | Build produksi ke `frontend/dist` (nama aset gambar di-hash) |
 | `npm --prefix frontend run preview`       | Pratinjau hasil build                                        |
 | `npm --prefix frontend test`              | Jalankan seluruh uji frontend (i18n, markdown, peta, alamat) |
@@ -244,7 +244,7 @@ Vercel Functions tidak mendukung koneksi Socket.IO, sehingga di produksi chat me
 | --------------------------------------- | ----------------------------------------------------------------------------------- |
 | Port 5000 sudah dipakai                 | Hentikan proses lama atau ubah `PORT` di `backend/.env`                             |
 | Galat koneksi database saat `db:deploy` | Periksa `DATABASE_URL` dan pastikan database `foodilee` sudah dibuat                |
-| Galat CORS di browser                   | Buka frontend lewat `http://localhost:5501` atau tambahkan origin ke `CORS_ORIGINS` |
+| Galat CORS di browser                   | Buka frontend lewat `http://localhost:5502` atau tambahkan origin ke `CORS_ORIGINS` |
 | Respons 429 "Terlalu banyak request"    | Batas 100 request per 15 menit per IP; tunggu atau restart backend                  |
 | Reset kata sandi mengembalikan 503      | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, atau `FRONTEND_URL` belum diisi              |
 | Unggah gambar gagal                     | Kredensial `CLOUDINARY_*` belum diisi                                               |
