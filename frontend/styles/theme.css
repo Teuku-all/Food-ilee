@@ -393,13 +393,6 @@ body,
   padding-top: 70px;
 }
 
-#app .auth-hero,
-#app .register-page .auth-hero {
-  background-image:
-    linear-gradient(90deg, rgb(5 31 32 / 88%), rgb(22 56 50 / 48%)),
-    url('../assets/foodilee-login-hero.png');
-}
-
 #app .mp-app {
   --mp-deep: var(--fi-forest-900);
   --mp-green: var(--fi-forest-700);

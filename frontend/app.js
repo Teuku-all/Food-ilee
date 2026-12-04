@@ -17,6 +17,7 @@ import { getToken, removeToken } from './utils/storage.js';
 import { beginNavigation, isCurrentNavigation } from './utils/navigation.js';
 import { getCachedCurrentUser } from './services/user.js';
 import { getStoreAccess } from './utils/store-access.js';
+import { initRouteMotion } from './utils/route-motion.js';
 
 document.addEventListener(
   'close',
@@ -74,8 +75,8 @@ async function router(route = location.hash || '#beranda') {
     return;
   }
   const authMode = route === '#login' ? 'login' : route === '#daftar' ? 'register' : null;
-  const switchingAuthInPlace =
-    authMode && document.querySelector('.auth-page')?.dataset.authMode === authMode;
+  // Login and register slide within one page, so keep the scroll position there.
+  const switchingAuthInPlace = authMode && document.querySelector('#app .auth-page');
   if (!switchingAuthInPlace) {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
@@ -210,5 +211,6 @@ async function startApp() {
   }
 }
 
+initRouteMotion();
 window.addEventListener('load', startApp);
 window.addEventListener('hashchange', startApp);

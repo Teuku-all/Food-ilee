@@ -19,7 +19,7 @@ URL gambar di stylesheet halaman dihitung dari `styles/pages/`, misalnya `../../
 
 ## Pola interaksi
 
-- Router tetap berpindah halaman secara langsung. Animasi komponen menghormati `prefers-reduced-motion`.
+- Router tetap merender halaman secara langsung; `utils/route-motion.js` memberi isi halaman baru animasi masuk bertahap (skeleton yang diganti data hanya memudar). Login dan daftar memakai satu tata letak di `styles/pages/auth.css`: di desktop hanya posisi slider yang berbeda, dan isi kartu ditukar saat tertutup hero. Semua animasi menghormati `prefers-reduced-motion`.
 - Navbar mobile dan jarak bawah halaman memakai safe area perangkat. Jangan memberi transform atau filter pada leluhur navbar karena dapat mengubah acuan `position: fixed`.
 - Gunakan `<dialog>` native beserta `aria-labelledby`. Kontennya dapat digulir di dalam viewport; halaman belakang dikunci saat dialog terbuka.
 - Bind kontrol yang tetap berada di halaman sekali. Bind ulang hanya kontrol baris yang memang dibuat ulang, seperti baris keranjang.

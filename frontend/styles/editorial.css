@@ -1132,57 +1132,6 @@ body {
   padding: 18px 16px;
   border-bottom-color: #e6ebdc;
 }
-#app .auth-hero {
-  background-color: #234b3c;
-}
-#app .auth-hero-copy h1 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  font-size: clamp(44px, 4.7vw, 66px);
-  letter-spacing: -0.04em;
-  color: #f2f4e8;
-}
-#app .auth-panel {
-  background: var(--fi-paper);
-}
-#app .auth-form-wrap {
-  border-radius: 24px;
-  background: var(--fi-white);
-  border: 1px solid var(--fi-border);
-  box-shadow: 0 12px 48px #183e3207;
-  padding: 36px;
-}
-#app .auth-form-wrap h2 {
-  font-weight: 500;
-  color: #244638;
-  letter-spacing: -0.04em;
-}
-#app .auth-overline {
-  color: #8b957a;
-  letter-spacing: 0.14em;
-}
-#app .auth-submit {
-  background: #234b3c;
-}
-#app .auth-google {
-  border-radius: 12px;
-  border-color: #dde4d3;
-}
-#app .auth-intro {
-  color: #77836f;
-}
-#app .register-page {
-  background: var(--fi-paper);
-}
-#app .register-page .auth-panel {
-  box-shadow: none;
-}
-#app .register-page .auth-form-wrap {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
 #app .fi-guide-page {
   background: var(--fi-paper);
 }
@@ -1490,12 +1439,6 @@ body > dialog :is(input, textarea, select) {
       .ch-compose input
     ) {
     font-size: 16px;
-  }
-  #app .auth-form-wrap {
-    padding: 28px 24px;
-  }
-  #app .auth-hero-copy h1 {
-    font-size: 40px;
   }
   #app .nt-item {
     padding: 20px;
